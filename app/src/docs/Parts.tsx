@@ -41,3 +41,31 @@ export const Tx = ({ hash, label }: { hash: string; label: string }) => (
   <a className="docs-tx mono" href={`/api/tx?h=${hash}`} target="_blank" rel="noreferrer">{label}</a>
 );
 
+
+/** Numbered steps, each with a short title and a plain sentence or two. */
+export const Steps = ({ items }: { items: { title: string; body: ReactNode }[] }) => (
+  <ol className="docs-numbered">
+    {items.map((s, i) => (
+      <li key={i}>
+        <span className="docs-num mono" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+        <div><strong>{s.title}</strong><div className="docs-num-body">{s.body}</div></div>
+      </li>
+    ))}
+  </ol>
+);
+
+/** Labelled rows: a heading, then short labelled lines (Why / Fix, or Proves / Doesn't prove). */
+export const Rows = ({ items }: { items: { head: ReactNode; lines: [string, ReactNode][] }[] }) => (
+  <div className="docs-rows">
+    {items.map((r, i) => (
+      <div key={i} className="docs-row">
+        <div className="docs-row-head">{r.head}</div>
+        <dl>
+          {r.lines.map(([k, v], j) => (
+            <div key={j}><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    ))}
+  </div>
+);

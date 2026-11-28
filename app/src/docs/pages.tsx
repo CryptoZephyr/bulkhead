@@ -1,6 +1,10 @@
 // Docs pages, in reading order. Every fact here has a row in docs/CLAIMS.md.
 import type { ReactElement } from "react";
 import { Plate, UnderTheHood, Compartments, CanCant, Tx } from "./Parts";
+import { howWallsWork } from "./pages/idea";
+import { setUp, pay, pilot, bills, phone } from "./pages/using";
+import { notWorking } from "./pages/wrong";
+import { trust, onChain, notYet } from "./pages/proof";
 
 export type DocPage = { slug: string; section: string; title: string; lead: string; body: () => ReactElement };
 
@@ -54,6 +58,12 @@ export const PAGES: DocPage[] = [
       </>
     ),
   },
+  howWallsWork,
+  setUp,
+  pay,
+  pilot,
+  bills,
+  phone,
   {
     slug: "someone-has-my-laptop",
     section: "wrong",
@@ -114,4 +124,8 @@ export const PAGES: DocPage[] = [
       </>
     ),
   },
+  notWorking,
+  trust,
+  onChain,
+  notYet,
 ];

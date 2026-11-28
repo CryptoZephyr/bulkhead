@@ -34,7 +34,7 @@ export const PAGES: DocPage[] = [
             { name: "Savings", holds: "What you keep.", wall: "Your laptop can never spend below it." },
             { name: "Bills", holds: "The bill agent's own account.", wall: "10 a payment, 25 a day, approved payees only." },
           ]} />
-          <p>The number that matters is shown on your Hull screen: <strong>the most anyone could take right now</strong>. That's what a thief with your laptop could get, today, at this minute.</p>
+          <p>The number that matters is at the top of your Hull screen: <strong>"If your laptop were stolen now, the most it could take"</strong>. That's what a thief with your laptop could get, at this minute.</p>
         </Plate>
 
         <Plate title="The one rule" tone="dark">
@@ -76,7 +76,6 @@ export const PAGES: DocPage[] = [
             can={[
               "Pay up to your wall as it is right now. At night that's your night wall.",
               "Ask your phone for more. Your phone simply doesn't approve.",
-              "Send your money to your own recovery account, if you set one. That's the only place it can go.",
             ]}
             cant={[
               "Pay more than your wall. The payment is held and nothing moves.",
@@ -100,15 +99,14 @@ export const PAGES: DocPage[] = [
         </Plate>
 
         <Plate title="If a payment is far over the limit">
-          <p>A payment bigger than the walls your phone signed doesn't just get held. Your account seals itself inside that same transaction and moves nothing. Sealed means nothing can leave until your phone unseals it.</p>
+          <p>A payment bigger than the walls your phone signed doesn't just get held. Your account seals itself inside that same transaction and moves nothing. Sealed means nothing can leave Everyday or Savings.</p>
         </Plate>
 
         <Plate title="What to do" tone="dark">
           <ol className="docs-steps">
             <li><strong>Don't approve anything on your phone you didn't ask for.</strong> If a request shows up, press "I didn't ask for this". It refuses the request and seals your account from your phone.</li>
             <li><strong>Leave the wall closed.</strong> If the tripwire closed it, don't reopen it from your phone until you have your laptop back.</li>
-            <li><strong>Move everything to safety, if you want.</strong> On your phone, "Send everything to my recovery account" sends Everyday and Savings there at once. You need to have set a recovery account in Account first.</li>
-            <li><strong>When it's safe again,</strong> unsealing is a change your phone approves. It takes effect about an hour later.</li>
+            <li><strong>Know what stays locked.</strong> A sealed account keeps your money where it is. The contract lets your phone unseal it later, but the app has no screen for that yet. See <a href="#/docs/what-it-doesnt-do-yet">What it doesn't do yet</a>.</li>
           </ol>
         </Plate>
 
@@ -118,7 +116,7 @@ export const PAGES: DocPage[] = [
             <li>The laptop can't raise a wall: <span className="mono">setLive</span> and <span className="mono">tightenPolicy</span> revert with <span className="mono">NotTighter</span>.</li>
             <li>The tripwire is plain code in <span className="mono">app/server/pilot.ts</span>, run every 5 minutes from GitHub Actions and whenever the app is opened. GitHub can run late, so the close can take a few minutes. In our test it took about one.</li>
             <li>Reopening needs your phone's ML-DSA-87 signature over that exact trip, checked against your on-chain key.</li>
-            <li>The recovery account must be another Bulkhead account, set earlier by a phone-approved change.</li>
+            <li>The contract also has break-glass to a recovery account, which must be another Bulkhead account. New accounts start without one and the app can't set it yet, so this path isn't usable from the app today.</li>
           </ul>
         </UnderTheHood>
       </>

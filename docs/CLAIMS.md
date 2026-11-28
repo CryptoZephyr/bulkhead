@@ -11,7 +11,7 @@ Checked 28 November 2026.
 | Everyday has a limit per payment and per day | `contracts/contracts/BulkheadAccount.sol` (`Policy.perTxCap`, `periodCap`), `spend` |
 | The laptop can never spend Savings below the amount you keep | `BulkheadAccount.sol` (`Policy.floor`, checked in `spend`) |
 | The bill agent has its own account, 10 a payment and 25 a day, approved payees only | `app/server/agentKey.ts` (`RULE`, `spendingRule`), `app/server/policy.ts` |
-| The Hull screen shows "the most anyone could take right now" | `app/src/screens/Hull.tsx`, `blastRadius()` in `BulkheadAccount.sol` |
+| The Hull screen shows "If your laptop were stolen now, the most it could take" | `app/src/screens/Hull.tsx`, `blastRadius()` in `BulkheadAccount.sol` |
 | The laptop can only make walls smaller | `tightenPolicy` and `setLive` revert `NotTighter` (`BulkheadAccount.sol` lines 367, 407) |
 | Only the phone makes walls bigger | `queueLoosen` / `executeLoosen` need a phone ML-DSA-87 signature (`BulkheadAccount.sol`), contract tests in `contracts/test` |
 | The pilot never opens above what the phone signed | `setLive` reverts `AbovePolicy`; `validate` in `app/server/pilot.ts` |
@@ -33,9 +33,8 @@ Checked 28 November 2026.
 | Live: held just before midnight in quiet hours, tripwire about a minute later | Round 30 block times: held 14:48:26 UTC, tripwire 14:49:22 UTC, 56 seconds apart; tripwire tx `BF333A249921DFDDEDC9CE63D4DDB2079531F8A6A1C61E1974727EE8636B6AE7` |
 | The tripwire runs every 5 minutes and when the app is opened | `.github/workflows/pilot-tick.yml` (`*/5 * * * *`); `tickPilot` in `app/src/screens/Pilot.tsx` |
 | "I didn't ask for this" refuses and seals from the phone | `app/src/screens/Phone.tsx` (refuse, then `Seal`) |
-| "Send everything to my recovery account" sends Everyday and Savings there | Break-glass sheet in `app/src/screens/Phone.tsx` |
-| A recovery account must be set first, and must be another Bulkhead account | `NoRecovery`, `RecoveryNotAccount` in `BulkheadAccount.sol` line 476 |
-| Unsealing is a phone-approved change that takes effect about an hour later | `Unseal` intent in `app/src/chain/requests.ts`; `LOOSEN_DELAY = "2500"` blocks at about 1.42 s in `app/src/screens/Setup.tsx` |
+| Break-glass needs a recovery account that is another Bulkhead account; the app can't set one yet | `NoRecovery`, `RecoveryNotAccount` in `BulkheadAccount.sol` line 476; `Settings.tsx` (button throws) |
+| The contract lets the phone unseal; the app has no screen for it | `Unseal` intent in `app/src/chain/requests.ts`, never sent from `app/src/screens` |
 | Held and sealed payments return transaction code 0 | Round 22 and round 30 receipts; README "Common errors" |
 
 ## How do the walls work?

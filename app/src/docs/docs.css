@@ -61,6 +61,24 @@
 .docs-verified { font-size: 13px; color: var(--text-2); margin: 0; }
 .docs-verified a { color: var(--text-2); }
 
+
+/* Numbered steps: mono numbers on the plate edge, like deck markings. */
+.docs-numbered { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: var(--s2) !important; }
+.docs-numbered > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--s2); align-items: start; }
+.docs-num { font-weight: 500; font-size: 15px !important; background: var(--plate); color: var(--lime); border-radius: var(--r-chip); padding: 4px 0; text-align: center; }
+.docs-numbered strong { font-stretch: var(--wide); font-weight: 800; font-size: 17px; display: block; margin-bottom: 4px; }
+.docs-num-body { display: grid; gap: 6px; }
+.docs-plate.dark .docs-num { background: var(--lime); color: var(--plate); }
+
+/* Labelled rows: symptom, why, fix. Each row is a cell in a hull row turned on its side. */
+.docs-rows { display: grid; gap: var(--seam); background: var(--plate); padding: var(--seam); border-radius: var(--r-plate); }
+.docs-row { background: var(--page); border-radius: 2px; padding: var(--s2); display: grid; gap: 8px; min-width: 0; }
+.docs-row-head { font-stretch: var(--wide); font-weight: 800; font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
+.docs-row dl { margin: 0; display: grid; gap: 6px; }
+.docs-row dl > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: var(--s2); border-top: 2px solid var(--border); padding-top: 6px; }
+.docs-row dt { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); padding-top: 3px; }
+.docs-row dd { margin: 0; font-size: 16px; line-height: 1.55; overflow-wrap: anywhere; }
+
 @media (max-width: 860px) {
   .docs-top { padding: 12px var(--s2); flex-wrap: wrap; }
   .docs-readout { display: none; }
@@ -70,4 +88,6 @@
   .docs-lead { font-size: 19px; }
   .docs-plate { padding: var(--s2); }
   .docs-hullrow, .docs-cancant { grid-template-columns: 1fr; }
+  .docs-row dl > div { grid-template-columns: 1fr; gap: 2px; }
+  .docs-numbered > li { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
 }

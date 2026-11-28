@@ -478,7 +478,7 @@ function OutcomeCard({ outcome, onDismiss }: { outcome: Outcome; onDismiss: () =
           </>) : <p role="status">The pilot checked your phone's key on chain and took the new schedule.</p>}
         </>
       ) : (
-        <p role="status" className="refused">Refused and sealed. Nothing can leave the account until you unseal it from this phone.</p>
+        <p role="status" className="refused">Refused and sealed. Nothing can leave the account until it is unsealed: ask from Walls on your laptop, then approve it here.</p>
       )}
       <button type="button" className="btn btn-secondary dismiss" onClick={onDismiss}>Back to your hull</button>
     </section>

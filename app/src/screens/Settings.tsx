@@ -8,6 +8,7 @@ import { actions } from "../chain/actions";
 import { pairing } from "../chain/device";
 import { myAccount } from "../chain/me";
 import { pendingPhoneChange } from "../chain/requests";
+import { PhoneStatus } from "../ui/PhoneStatus";
 import "./settings.css";
 
 type Theme = "system" | "light" | "dark";
@@ -96,12 +97,8 @@ export function SettingsScreen() {
         <h2 id="recovery-h">Recovery account</h2>
         <p className="muted">If you ever think you're hacked, everything goes here with one tap.</p>
         <p className={recovery.status === "set" ? "addr mono" : "addr"}>{recoveryLabel(recovery)}</p>
-        <ActionButton
-          run={async () => { throw new Error("Create your recovery account first. It is a second Bulkhead account, so a stolen laptop key can only send money to safety."); }}
-        >
-          Set my recovery account
-        </ActionButton>
-        <p className="muted small">Setting it goes to your phone and takes effect after the delay.</p>
+        <RecoveryForm />
+        <p className="muted small">Setting it goes to your phone and takes effect about an hour after your phone approves.</p>
       </section>
 
       <PhoneSection />
@@ -157,5 +154,37 @@ function PhoneSection() {
         </details>
       )}
     </section>
+  );
+}
+
+/** Asks the phone to set the recovery account. It must be another Bulkhead account, so a stolen laptop key can only send money to safety. */
+function RecoveryForm() {
+  const [to, setTo] = useState("");
+  const [asked, setAsked] = useState<string | null>(null);
+  const me = myAccount()!.address;
+  return (
+    <div style={{ display: "grid", gap: 10 }}>
+      <div className="field">
+        <label htmlFor="recovery-to">Another Bulkhead account you control</label>
+        <input id="recovery-to" className="field-input mono" placeholder="0x…" value={to} onChange={(e) => { setTo(e.target.value.trim()); setAsked(null); }} />
+      </div>
+      {!asked && (
+        <ActionButton
+          run={async (step) => {
+            if (!/^0x[0-9a-fA-F]{40}$/.test(to)) throw new Error("Enter an account address that starts with 0x.");
+            if (to.toLowerCase() === me.toLowerCase()) throw new Error("That's this account. Use a second Bulkhead account.");
+            // A Bulkhead account answers everyday(). The contract checks it again with the factory.
+            const ok = await pub.readContract({ address: to as Address, abi: accountAbi, functionName: "everyday" }).then(() => true).catch(() => false);
+            if (!ok) throw new Error("That address isn't a Bulkhead account. Create a second account first, then use its address.");
+            const { requestId } = await actions.requestWiden(me, { kind: "SetRecovery", recovery: to as Address }, step);
+            setAsked(requestId);
+            return "Sent to your phone";
+          }}
+        >
+          Set my recovery account
+        </ActionButton>
+      )}
+      {asked && <PhoneStatus requestId={asked} what="this recovery account" />}
+    </div>
   );
 }

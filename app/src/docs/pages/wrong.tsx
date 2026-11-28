@@ -89,7 +89,7 @@ export const notWorking: DocPage = {
           { head: <span className="mono">BadSafetySignature</span>, lines: [["Means", "The signature isn't from the phone this account trusts."], ["Fix", "Approve on the right phone."]] },
           { head: <span className="mono">NonceReused</span>, lines: [["Means", "That phone approval was already used."], ["Fix", "Ask the phone for a fresh approval."]] },
           { head: <span className="mono">Expired</span>, lines: [["Means", "The phone's approval ran past its deadline."], ["Fix", "Ask the phone again."]] },
-          { head: <span className="mono">NoRecovery</span>, lines: [["Means", "There's no recovery account to send everything to."], ["Fix", "The app can't set a recovery account yet. See What it doesn't do yet."]] },
+          { head: <span className="mono">NoRecovery</span>, lines: [["Means", "There's no recovery account to send everything to."], ["Fix", "Set one in Account on your laptop. Your phone approves it, and it takes effect about an hour later."]] },
           { head: <span className="mono">NotEveryday</span>, lines: [["Means", "A call only your laptop key may make came from another key."], ["Fix", "Use the laptop you set up with."]] },
         ]} />
       </Plate>

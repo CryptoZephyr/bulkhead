@@ -76,6 +76,7 @@ export const PAGES: DocPage[] = [
             can={[
               "Pay up to your wall as it is right now. At night that's your night wall.",
               "Ask your phone for more. Your phone simply doesn't approve.",
+              "Send your money to your own recovery account, if you set one. That's the only place it can go.",
             ]}
             cant={[
               "Pay more than your wall. The payment is held and nothing moves.",
@@ -106,7 +107,8 @@ export const PAGES: DocPage[] = [
           <ol className="docs-steps">
             <li><strong>Don't approve anything on your phone you didn't ask for.</strong> If a request shows up, press "I didn't ask for this". It refuses the request and seals your account from your phone.</li>
             <li><strong>Leave the wall closed.</strong> If the tripwire closed it, don't reopen it from your phone until you have your laptop back.</li>
-            <li><strong>Know what stays locked.</strong> A sealed account keeps your money where it is. The contract lets your phone unseal it later, but the app has no screen for that yet. See <a href="#/docs/what-it-doesnt-do-yet">What it doesn't do yet</a>.</li>
+            <li><strong>Move everything to safety, if you want.</strong> On your phone, "Send everything to my recovery account" sends Everyday and Savings there at once. You set that account earlier, in Account on your laptop, and your phone approved it.</li>
+            <li><strong>When it's safe again,</strong> open Walls on your laptop and press "Ask my phone to unseal". Your phone approves, and the account opens about an hour later.</li>
           </ol>
         </Plate>
 
@@ -116,7 +118,7 @@ export const PAGES: DocPage[] = [
             <li>The laptop can't raise a wall: <span className="mono">setLive</span> and <span className="mono">tightenPolicy</span> revert with <span className="mono">NotTighter</span>.</li>
             <li>The tripwire is plain code in <span className="mono">app/server/pilot.ts</span>, run every 5 minutes from GitHub Actions and whenever the app is opened. GitHub can run late, so the close can take a few minutes. In our test it took about one.</li>
             <li>Reopening needs your phone's ML-DSA-87 signature over that exact trip, checked against your on-chain key.</li>
-            <li>The contract also has break-glass to a recovery account, which must be another Bulkhead account. New accounts start without one and the app can't set it yet, so this path isn't usable from the app today.</li>
+            <li>The recovery account must be another Bulkhead account. Setting it and unsealing are both phone-approved changes that wait <span className="mono">loosenDelay</span>, about an hour.</li>
           </ul>
         </UnderTheHood>
       </>

@@ -33,8 +33,9 @@ Checked 28 November 2026.
 | Live: held just before midnight in quiet hours, tripwire about a minute later | Round 30 block times: held 14:48:26 UTC, tripwire 14:49:22 UTC, 56 seconds apart; tripwire tx `BF333A249921DFDDEDC9CE63D4DDB2079531F8A6A1C61E1974727EE8636B6AE7` |
 | The tripwire runs every 5 minutes and when the app is opened | `.github/workflows/pilot-tick.yml` (`*/5 * * * *`); `tickPilot` in `app/src/screens/Pilot.tsx` |
 | "I didn't ask for this" refuses and seals from the phone | `app/src/screens/Phone.tsx` (refuse, then `Seal`) |
-| Break-glass needs a recovery account that is another Bulkhead account; the app can't set one yet | `NoRecovery`, `RecoveryNotAccount` in `BulkheadAccount.sol` line 476; `Settings.tsx` (button throws) |
-| The contract lets the phone unseal; the app has no screen for it | `Unseal` intent in `app/src/chain/requests.ts`, never sent from `app/src/screens` |
+| Break-glass needs a recovery account that is another Bulkhead account; you set it in Account and your phone approves | `NoRecovery`, `RecoveryNotAccount` in `BulkheadAccount.sol` line 476; `RecoveryForm` in `app/src/screens/Settings.tsx` (`SetRecovery` intent) |
+| "Send everything to my recovery account" sends Everyday and Savings there | Break-glass sheet in `app/src/screens/Phone.tsx` |
+| "Ask my phone to unseal" on Walls; the account opens about an hour after the phone approves | `Unseal` in `app/src/screens/Walls.tsx`; `LOOSEN_DELAY = "2500"` blocks at about 1.42 s in `app/src/screens/Setup.tsx` |
 | Held and sealed payments return transaction code 0 | Round 22 and round 30 receipts; README "Common errors" |
 
 ## How do the walls work?
@@ -201,8 +202,6 @@ Checked 28 November 2026.
 | Claim | Source |
 | :--- | :--- |
 | Testnet only | README "Honest limits" |
-| "Set my recovery account" doesn't send anything; new accounts have no recovery | `Settings.tsx` (button throws); `recovery: NATIVE` in `createAccount`, `Setup.tsx`; `NoRecovery` |
-| No screen asks to unseal or set a recovery account | No sender of `Unseal` or `SetRecovery` intents in `app/src/screens` or `app/src/ui` |
 | No pause or revoke for the bill agent; its key runs out after about an hour | No such control in `Agent.tsx`; `SESSION_SECONDS` in `agentKey.ts` |
 | One shared agent account and cap | README "Honest limits" |
 | No morning note | Not in `app/src` |

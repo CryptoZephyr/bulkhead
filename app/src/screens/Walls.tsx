@@ -12,6 +12,7 @@ import "./walls.css";
 import { UnlockPlate } from "../ui/Unlock";
 import { PendingPlate } from "../ui/Pending";
 import { isUnlocked } from "../chain/wallet";
+import { PhoneStatus } from "../ui/PhoneStatus";
 
 const T = TOKENS.fUSD;
 // The user's own account. App screens render only once setup has created one.
@@ -106,7 +107,7 @@ export function WallsScreen() {
         <p>Up to {money(now.perTxCap)} {T.symbol} per payment and {money(now.periodCap)} a day.</p>
         <p>Savings keeps at least {money(now.floor)} {T.symbol}. Everyday can't spend it.</p>
         <p>Worst case today: <strong>{money(worstCaseOf(bal, now))} {T.symbol} a day</strong></p>
-        {acct.sealed && <p>Everything is sealed. Nothing leaves until your phone unseals it.</p>}
+        {acct.sealed && <Unseal />}
       </section>
 
       <section className="plate">
@@ -199,6 +200,24 @@ export function WallsScreen() {
       </section>
 
       {err && <p role="alert" className="field-error">{err}</p>}
+    </div>
+  );
+}
+
+/** A sealed account: ask the phone to unseal. Like any widening, it takes effect about an hour after the phone approves. */
+function Unseal() {
+  const [asked, setAsked] = useState<string | null>(null);
+  return (
+    <div style={{ display: "grid", gap: 10 }}>
+      <p>Everything is sealed. Nothing leaves until your phone unseals it.</p>
+      {!asked ? (
+        <ActionButton kind="primary" run={async (step) => {
+          const { requestId } = await actions.requestWiden(myAddr(), { kind: "Unseal" }, step);
+          setAsked(requestId);
+          return "Sent to your phone";
+        }}>Ask my phone to unseal</ActionButton>
+      ) : <PhoneStatus requestId={asked} what="unsealing" />}
+      <p className="muted" style={{ fontSize: 14, margin: 0 }}>After your phone approves, the account opens about an hour later. Any tighten in between cancels it.</p>
     </div>
   );
 }

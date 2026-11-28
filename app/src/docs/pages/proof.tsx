@@ -152,8 +152,6 @@ export const notYet: DocPage = {
 
       <Plate title="Not in the app yet">
         <ul>
-          <li><strong>Setting a recovery account.</strong> "Set my recovery account" in Account only tells you to create one first. New accounts start without one, so "Send everything to my recovery account" has nowhere to send.</li>
-          <li><strong>Unsealing.</strong> The contract lets your phone unseal after the usual wait, but no screen asks for it yet. A sealed account stays sealed in the app.</li>
           <li><strong>Pausing or cutting off the bill agent.</strong> There's no pause or revoke button. Its key does run out on its own after about an hour unless renewed.</li>
           <li><strong>A bill agent per person.</strong> Everyone shares one agent account and one 25-a-day cap on the chain.</li>
           <li><strong>A morning note</strong> telling you what happened overnight.</li>
@@ -176,8 +174,6 @@ export const notYet: DocPage = {
 
       <UnderTheHood>
         <ul>
-          <li>"Set my recovery account" in <span className="mono">Settings.tsx</span> throws before sending anything. Setup deploys with <span className="mono">recovery</span> set to zero, so <span className="mono">breakGlass</span> reverts <span className="mono">NoRecovery</span>.</li>
-          <li>No screen sends the <span className="mono">Unseal</span> or <span className="mono">SetRecovery</span> intents, though <span className="mono">app/src/chain/requests.ts</span> can encode them.</li>
           <li>The lost-phone path is <span className="mono">proposeSafety</span>, <span className="mono">cancelSafetyChangeWithApproval</span> and <span className="mono">confirmSafety</span>, with <span className="mono">safetyDelay</span> of 182,000 blocks in the app. Its live run was round 23 on v2 test account <span className="mono">0x5412c0F2…d0Ca</span>.</li>
           <li>The laptop can remove the pilot at once with <span className="mono">removePilot</span> on the contract. The app has no button for it.</li>
           <li>The full list, with open items, is in the README "Honest limits" and <span className="mono">docs/THREAT_MODEL.md</span>.</li>
